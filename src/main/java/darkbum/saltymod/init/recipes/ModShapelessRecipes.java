@@ -117,6 +117,22 @@ public class ModShapelessRecipes {
             new boolean[]{beetroot != null, enableStorageBlocks},
             new ItemStack(storage_crate, 1, 4));
 
+        addShapelessRecipe(new ItemStack(apple, 9),
+            new boolean[]{enableStorageBlocks},
+            new ItemStack(storage_crate, 1, 5));
+        addShapelessRecipe(new ItemStack(chorus_fruit, 9),
+            new boolean[]{chorus_fruit != null, enableStorageBlocks},
+            new ItemStack(storage_crate, 1, 6));
+        addShapelessRecipe(new ItemStack(sweet_berries, 9),
+            new boolean[]{sweet_berries != null, enableStorageBlocks},
+            new ItemStack(storage_crate, 1, 7));
+        addShapelessRecipe(new ItemStack(brown_mushroom, 9),
+            new boolean[]{enableStorageBlocks},
+            new ItemStack(storage_crate, 1, 8));
+        addShapelessRecipe(new ItemStack(red_mushroom, 9),
+            new boolean[]{enableStorageBlocks},
+            new ItemStack(storage_crate, 1, 9));
+
         addShapelessRecipe(new ItemStack(beetroot_seeds, 9),
             new boolean[]{beetroot_seeds != null, enableStorageBlocks},
             new ItemStack(storage_sack, 1, 4));

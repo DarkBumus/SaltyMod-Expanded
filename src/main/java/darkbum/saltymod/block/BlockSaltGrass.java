@@ -223,18 +223,6 @@ public class BlockSaltGrass extends BlockGrass implements IGrowable {
     }
 
     /**
-     * Returns the render color used by block particles.
-     *
-     * @param meta The metadata of the block.
-     * @return white, so particles are not biome-tinted.
-     */
-    @Override
-    @SideOnly(Side.CLIENT)
-    public int getRenderColor(int meta) {
-        return 0xFFFFFF;
-    }
-
-    /**
      * Returns the item dropped by the block when it is broken.
      *
      * @param meta    The metadata of the block.

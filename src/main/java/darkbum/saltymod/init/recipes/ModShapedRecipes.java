@@ -37,6 +37,7 @@ public class ModShapedRecipes {
 
         Item beetroot = etFuturumItems.get("beetroot");
         Item beetroot_seeds = etFuturumItems.get("beetroot_seeds");
+        Item chorus_fruit = etFuturumItems.get("chorus_fruit");
         Item sweet_berries = etFuturumItems.get("sweet_berries");
         Block honeycomb_block = etFuturumBlocks.get("honeycomb_block");
         Block beehive = etFuturumBlocks.get("beehive");
@@ -223,6 +224,26 @@ public class ModShapedRecipes {
             new Object[]{"xxx", "xxx", "xxx",
                 'x', beetroot},
             beetroot != null, enableStorageBlocks);
+        addShapedRecipe(new ItemStack(storage_crate, 1, 5),
+            new Object[]{"xxx", "xxx", "xxx",
+                'x', new ItemStack(apple)},
+            enableStorageBlocks);
+        addShapedRecipe(new ItemStack(storage_crate, 1, 6),
+            new Object[]{"xxx", "xxx", "xxx",
+                'x', new ItemStack(chorus_fruit)},
+            chorus_fruit != null, enableStorageBlocks);
+        addShapedRecipe(new ItemStack(storage_crate, 1, 7),
+            new Object[]{"xxx", "xxx", "xxx",
+                'x', new ItemStack(sweet_berries)},
+            sweet_berries != null, enableStorageBlocks);
+        addShapedRecipe(new ItemStack(storage_crate, 1, 8),
+            new Object[]{"xxx", "xxx", "xxx",
+                'x', new ItemStack(brown_mushroom)},
+            enableStorageBlocks);
+        addShapedRecipe(new ItemStack(storage_crate, 1, 9),
+            new Object[]{"xxx", "xxx", "xxx",
+                'x', new ItemStack(red_mushroom)},
+            enableStorageBlocks);
         addShapedRecipe(new ItemStack(storage_barrel),
             new Object[]{"xxx", "xxx", "xxx",
                 'x', new ItemStack(fish)},

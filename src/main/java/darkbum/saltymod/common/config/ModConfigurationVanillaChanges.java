@@ -18,11 +18,13 @@ public class ModConfigurationVanillaChanges {
 
     // Category Strings
     private static final String categoryNameVan = "vanilla changes";
-    private static final String categoryDescriptionVan = "All the Vanilla Changes configuration";
+    private static final String categoryDescriptionVan = "All the Vanilla Changes configuration that does not touch Mixins";
     private static final String categoryNameVanBon = "vanilla changes | bone meal";
     private static final String categoryDescriptionVanBon = "All the Bone Meal Changes configuration";
     private static final String categoryNameVanVin = "vanilla changes | vines";
     private static final String categoryDescriptionVanVin = "All the Vines Changes configuration";
+    private static final String categoryNameVanMix = "vanilla changes | mixins";
+    private static final String categoryDescriptionVanMix = "All the Vanilla Changes configuration that touches Mixins";
 
     // Replacement Strings
     @SuppressWarnings("unused")
@@ -31,6 +33,10 @@ public class ModConfigurationVanillaChanges {
     private static final String compatibilityString1 = "Notes: This is for when you have Et Futurum Requiem installed, but for some reason, don't want ";
     @SuppressWarnings("unused")
     private static final String compatibilityString2 = " to be present";
+
+    // Mixins Strings
+    private static final String changedClasses = "Classes changed: ";
+    private static final String changedMethods = "Methods changed: ";
 
     // Config Options VanillaChanges
     public static boolean enableVanillaFoodValueChanges;
@@ -43,6 +49,7 @@ public class ModConfigurationVanillaChanges {
     public static boolean enableDispenserHarvesting;
     public static int[] dispenserHarvestingArea;
 
+    // Config Options VanillaChanges Bone Meal
     public static boolean enableBoneMealCactus;
     public static boolean enableBoneMealSugarCane;
     public static boolean enableBoneMealNetherWart;
@@ -56,7 +63,11 @@ public class ModConfigurationVanillaChanges {
     public static boolean enableBoneMealStone;
     public static boolean enableDispenserBonemealing;
 
+    // Config Options VanillaChanges Vines
     public static boolean enableVineClimbing;
+
+    // Config Options VanillaChanges Mixins
+    public static boolean changeSaltGrassParticles;
 
     /**
      * Initializes the configuration settings for vanilla Minecraft changes by reading values from the provided configuration file.
@@ -216,6 +227,18 @@ public class ModConfigurationVanillaChanges {
             categoryNameVanVin,
             true,
             "Allows climbing up Vines with the Jump button."
+            + "\n");
+
+        config.setCategoryComment(categoryNameVanMix, categoryDescriptionVanMix);
+
+        changeSaltGrassParticles = config.getBoolean(
+            "01-changeSaltGrassParticles",
+            categoryNameVanMix,
+            true,
+            "Changes the particle render color for Salt Grass blocks"
+            + "\n false sets the value to the vanilla value of BlockGrass's getRenderColor, which makes the particles green"
+            + "\n" + changedClasses + "EntityDiggingFX.class"
+            + "\n" + changedMethods + "getRenderColor()"
             + "\n");
     }
 }

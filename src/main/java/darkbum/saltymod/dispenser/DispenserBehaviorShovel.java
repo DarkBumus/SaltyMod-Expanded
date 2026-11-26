@@ -1,6 +1,6 @@
 package darkbum.saltymod.dispenser;
 
-import darkbum.saltymod.init.ModBlocks;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockDispenser;
 import net.minecraft.dispenser.IBehaviorDispenseItem;
 import net.minecraft.dispenser.IBlockSource;
@@ -14,6 +14,9 @@ import net.minecraft.world.World;
 import java.util.IdentityHashMap;
 import java.util.Map;
 
+import static darkbum.saltymod.init.ModBlocks.*;
+import static darkbum.saltymod.init.ModExternalLoader.*;
+
 /**
  * Custom dispenser behavior for shovels.
  * Automatically supports all items extending ItemSpade.
@@ -23,8 +26,12 @@ import java.util.Map;
  */
 public class DispenserBehaviorShovel implements IBehaviorDispenseItem {
 
-    private final Map<Item, IBehaviorDispenseItem> defaultBehaviors =
-        new IdentityHashMap<>();
+    Block campfire = campfireBackportBlocks.get("campfire");
+    Block soul_campfire = campfireBackportBlocks.get("soul_campfire");
+    Block campfire_base = campfireBackportBlocks.get("campfire_base");
+    Block soul_campfire_base = campfireBackportBlocks.get("soul_campfire_base");
+
+    private final Map<Item, IBehaviorDispenseItem> defaultBehaviors = new IdentityHashMap<>();
 
     /**
      * Registers a shovel and stores its original dispenser behavior.
@@ -50,6 +57,7 @@ public class DispenserBehaviorShovel implements IBehaviorDispenseItem {
         BlockDispenser.dispenseBehaviorRegistry.putObject(item, this);
     }
 
+
     @Override
     public ItemStack dispense(IBlockSource source, ItemStack stack) {
         World world = source.getWorld();
@@ -59,16 +67,33 @@ public class DispenserBehaviorShovel implements IBehaviorDispenseItem {
         int y = source.getYInt() + facing.getFrontOffsetY();
         int z = source.getZInt() + facing.getFrontOffsetZ();
 
-        if (world.getBlock(x, y, z) != ModBlocks.lit_stove) {
+        Block block = world.getBlock(x, y, z);
+
+        if (block == stove ||
+            block == campfire_base ||
+            block == soul_campfire_base) {
+            return stack;
+        }
+
+        if (block != lit_stove &&
+            block != campfire &&
+            block != soul_campfire) {
             return defaultDispense(source, stack);
         }
 
         int meta = world.getBlockMetadata(x, y, z);
 
         if (!world.isRemote) {
-            world.setBlock(x, y, z, ModBlocks.stove, meta, 3);
+            if (block == lit_stove) world.setBlock(x, y, z, stove, meta, 3);
+            else if (block == campfire) world.setBlock(x, y, z, campfire_base, meta, 3);
+            else if (block == soul_campfire) world.setBlock(x, y, z, soul_campfire_base, meta, 3);
 
-            world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, "random.fizz", 1.0F, world.rand.nextFloat() * 0.4F + 0.8F);
+            world.playSoundEffect(
+                x + 0.5D, y + 0.5D, z + 0.5D,
+                "random.fizz",
+                1.0F,
+                world.rand.nextFloat() * 0.4F + 0.8F
+            );
 
             stack.setItemDamage(stack.getItemDamage() + 1);
 
@@ -79,6 +104,7 @@ public class DispenserBehaviorShovel implements IBehaviorDispenseItem {
 
         return stack;
     }
+
 
     /**
      * Executes the original dispenser behavior of the shovel.

@@ -195,17 +195,9 @@ public class ModConfigurationBlocks {
                 + "\nCooking Pot"
                 + "\nClay Pot"
                 + "\n");
-        enableDeprecatedRecipes = config.getBoolean(
-            "15-enableDeprecatedRecipes",
-            categoryNameBlo,
-            false,
-            "Regulates whether or not the deprecated recipes should be shown."
-            + "\nThis allows you to see the recipes for machines as normal crafting recipes in NEI."
-            + "\nhis feature will be deprecated altogether, as soon as NEI is properly integrated."
-            + "\n");
 
         enableStorageBlocks = config.getBoolean(
-            "16-enableStorageBlocks",
+            "15-enableStorageBlocks",
             categoryNameBlo,
             true,
             enableFeatures + "\nCarrot Crate"
@@ -226,14 +218,14 @@ public class ModConfigurationBlocks {
             + "\n");
 
         enableSaltCrystal = config.getBoolean(
-            "17-enableSaltCrystal",
+            "16-enableSaltCrystal",
             categoryNameBlo,
             true,
             enableFeatures + "\nSalt Crystal"
             + "\nSalt Shard"
             + "\n");
         saltCrystalGrowthSpeed = config.getInt(
-            "18-saltCrystalGrowthSpeed",
+            "17-saltCrystalGrowthSpeed",
             categoryNameBlo,
             14,
             1,
@@ -242,7 +234,7 @@ public class ModConfigurationBlocks {
             + "\n");
 
         saltwortGrowthSpeed = config.getInt(
-            "19-saltwortGrowthSpeed",
+            "18-saltwortGrowthSpeed",
             categoryNameBlo,
             7,
             1,
@@ -251,7 +243,7 @@ public class ModConfigurationBlocks {
             + "\n");
 
         enableSaltFlowers = config.getBoolean(
-            "20-enableSaltFlowers",
+            "19-enableSaltFlowers",
             categoryNameBlo,
             true,
             enableFeatures + "\nDaucus"
@@ -260,7 +252,7 @@ public class ModConfigurationBlocks {
             + "\n");
 
         saltFlowersLargeHitbox = config.getInt(
-            "21-saltFlowersLargeHitbox",
+            "20-saltFlowersLargeHitbox",
             categoryNameBlo,
             0,
             0,
@@ -272,7 +264,7 @@ public class ModConfigurationBlocks {
             + "\n");
 
         diverseMarshReeds = config.getBoolean(
-            "22-diverseMarshReeds",
+            "21-diverseMarshReeds",
             categoryNameBlo,
             false,
             "Changes the rendering of Marsh Reeds to allow for multiple textures that are randomly distributed to blocks in the world."

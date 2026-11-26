@@ -117,7 +117,7 @@ public class ModConfigurationModCompatibility {
             + "\nmods.saltymod.press.addRecipe(<ore:blockMushroom>, null, <minecraft:bread>, true, true, false);"
             + "\nmods.saltymod.press.addRecipe(<minecraft:beef>.or(<minecraft:porkchop>), <minecraft:cooked_beef>, null, false, false, false);"
             + "\nmods.saltymod.press.addRecipe(<minecraft:wool:*>, <minecraft:stained_glass>, null, true, true, null, true);"
-            + "\nmods.saltymod.press.addRecipe(<etfuturum:beetroot>, <minecraft:dye:1>, null, true, true, <minecraft:glass_bottle>, false);"
+            + "\nmods.saltymod.press.addRecipe(<etfuturum:beetroot>, <minecraft:dye:1> * 9, null, true, true, <minecraft:glass_bottle>, false);"
             + "\nmods.saltymod.press.removeRecipe(<etfuturum:beetroot>);"
             + "\n");
 

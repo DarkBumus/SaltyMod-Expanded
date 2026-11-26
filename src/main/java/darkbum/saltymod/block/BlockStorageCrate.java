@@ -11,11 +11,11 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 
-import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import darkbum.saltymod.common.config.ModConfigurationItems;
 
+import static darkbum.saltymod.common.config.ModConfigurationItems.*;
+import static darkbum.saltymod.init.ModExternalLoader.*;
 import static darkbum.saltymod.util.BlockUtils.*;
 
 /**
@@ -27,7 +27,7 @@ import static darkbum.saltymod.util.BlockUtils.*;
  */
 public class BlockStorageCrate extends Block {
 
-    public static final String[] types = new String[] {"carrot", "potato", "poisonous_potato", "onion", "beetroot"};
+    public static final String[] types = new String[] {"carrot", "potato", "poisonous_potato", "onion", "beetroot", "apple", "chorus_fruit", "sweet_berry", "brown_mushroom", "red_mushroom"};
 
     @SideOnly(Side.CLIENT)
     private IIcon iconBottom;
@@ -61,6 +61,36 @@ public class BlockStorageCrate extends Block {
 
     @SideOnly(Side.CLIENT)
     private IIcon iconBeetrootTop;
+
+    @SideOnly(Side.CLIENT)
+    private IIcon iconAppleSide;
+
+    @SideOnly(Side.CLIENT)
+    private IIcon iconAppleTop;
+
+    @SideOnly(Side.CLIENT)
+    private IIcon iconChorusFruitSide;
+
+    @SideOnly(Side.CLIENT)
+    private IIcon iconChorusFruitTop;
+
+    @SideOnly(Side.CLIENT)
+    private IIcon iconSweetBerrySide;
+
+    @SideOnly(Side.CLIENT)
+    private IIcon iconSweetBerryTop;
+
+    @SideOnly(Side.CLIENT)
+    private IIcon iconBrownMushroomSide;
+
+    @SideOnly(Side.CLIENT)
+    private IIcon iconBrownMushroomTop;
+
+    @SideOnly(Side.CLIENT)
+    private IIcon iconRedMushroomSide;
+
+    @SideOnly(Side.CLIENT)
+    private IIcon iconRedMushroomTop;
 
     /**
      * Constructs a new block instance with a given name and a creative tab.
@@ -96,6 +126,16 @@ public class BlockStorageCrate extends Block {
         this.iconOnionTop = icon.registerIcon("saltymod:storage_crate_onion_top");
         this.iconBeetrootSide = icon.registerIcon("saltymod:storage_crate_beetroot_side");
         this.iconBeetrootTop = icon.registerIcon("saltymod:storage_crate_beetroot_top");
+        this.iconAppleSide = icon.registerIcon("saltymod:storage_crate_apple_side");
+        this.iconAppleTop = icon.registerIcon("saltymod:storage_crate_apple_top");
+        this.iconChorusFruitSide = icon.registerIcon("saltymod:storage_crate_chorus_fruit_side");
+        this.iconChorusFruitTop = icon.registerIcon("saltymod:storage_crate_chorus_fruit_top");
+        this.iconSweetBerrySide = icon.registerIcon("saltymod:storage_crate_sweet_berry_side");
+        this.iconSweetBerryTop = icon.registerIcon("saltymod:storage_crate_sweet_berry_top");
+        this.iconBrownMushroomSide = icon.registerIcon("saltymod:storage_crate_brown_mushroom_side");
+        this.iconBrownMushroomTop = icon.registerIcon("saltymod:storage_crate_brown_mushroom_top");
+        this.iconRedMushroomSide = icon.registerIcon("saltymod:storage_crate_red_mushroom_side");
+        this.iconRedMushroomTop = icon.registerIcon("saltymod:storage_crate_red_mushroom_top");
     }
 
     /**
@@ -108,7 +148,20 @@ public class BlockStorageCrate extends Block {
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(int side, int meta) {
-        IIcon[] icons = {iconBottom, iconCarrotSide, iconCarrotTop, iconPotatoSide, iconPotatoTop, iconPoisonousPotatoSide, getIconPoisonousPotatoTop, iconOnionSide, iconOnionTop, iconBeetrootSide, iconBeetrootTop};
+        IIcon[] icons = {
+            iconBottom,
+            iconCarrotSide, iconCarrotTop,
+            iconPotatoSide, iconPotatoTop,
+            iconPoisonousPotatoSide, getIconPoisonousPotatoTop,
+            iconOnionSide, iconOnionTop,
+            iconBeetrootSide, iconBeetrootTop,
+            iconAppleSide, iconAppleTop,
+            iconChorusFruitSide, iconChorusFruitTop,
+            iconSweetBerrySide, iconSweetBerryTop,
+            iconBrownMushroomSide, iconBrownMushroomTop,
+            iconRedMushroomSide, iconRedMushroomTop
+        };
+
         if (side > 0) {
             return switch (meta) {
                 case 0 -> side == 1 ? icons[2] : icons[1];
@@ -116,11 +169,17 @@ public class BlockStorageCrate extends Block {
                 case 2 -> side == 1 ? icons[6] : icons[5];
                 case 3 -> side == 1 ? icons[8] : icons[7];
                 case 4 -> side == 1 ? icons[10] : icons[9];
+                case 5 -> side == 1 ? icons[12] : icons[11];
+                case 6 -> side == 1 ? icons[14] : icons[13];
+                case 7 -> side == 1 ? icons[16] : icons[15];
+                case 8 -> side == 1 ? icons[18] : icons[17];
+                case 9 -> side == 1 ? icons[20] : icons[19];
                 default -> icons[0];
             };
         }
         return icons[0];
     }
+
 
     /**
      * Adds the available sub-blocks of this item to the creative tab.
@@ -131,15 +190,19 @@ public class BlockStorageCrate extends Block {
      * @param tabs The creative tab where the item is being displayed.
      * @param list The list of item stacks to add the sub-blocks to.
      */
+
     @Override
     @SideOnly(Side.CLIENT)
     public void getSubBlocks(Item item, CreativeTabs tabs, List<ItemStack> list) {
-        for (int i = 0; i < 5; ++i) {
-            if (i == 3 && !ModConfigurationItems.enableOnion) continue;
-            if (i == 4 && !Loader.isModLoaded("etfuturum")) continue;
+        for (int i = 0; i < types.length; ++i) {
+            if (i == 3 && !enableOnion) continue;
+
+            if ((i == 4 || i == 6 || i == 7) && !efr) continue;
+
             list.add(new ItemStack(item, 1, i));
         }
     }
+
 
     /**
      * Returns the damage (meta value) associated with the block when it is dropped.

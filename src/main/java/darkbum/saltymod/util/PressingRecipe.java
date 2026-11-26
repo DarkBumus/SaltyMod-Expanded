@@ -265,6 +265,8 @@ public class PressingRecipe {
                     || vessel.getItem() != recipe.vesselItem().getItem()) {
                     continue;
                 }
+            } else if (vessel != null) {
+                continue;
             }
 
             return recipe;

@@ -188,6 +188,8 @@ public class ModExternalLoader {
         if (!cfb) return;
         campfireBackportBlocks.put("campfire", findBlock("campfirebackport", "campfire"));
         campfireBackportBlocks.put("soul_campfire", findBlock("campfirebackport", "soul_campfire"));
+        campfireBackportBlocks.put("campfire_base", findBlock("campfirebackport", "campfire_base"));
+        campfireBackportBlocks.put("soul_campfire_base", findBlock("campfirebackport", "soul_campfire_base"));
     }
 
     /**

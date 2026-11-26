@@ -13,7 +13,7 @@ import net.minecraft.item.ItemStack;
  */
 public class ItemBlockStorageCrate extends ItemBlockWithMetadata {
 
-    private static final String[] types = new String[] {"carrot", "potato", "poisonous_potato", "onion", "beetroot"};
+    private static final String[] types = new String[] {"carrot", "potato", "poisonous_potato", "onion", "beetroot", "apple", "chorus_fruit", "sweet_berry", "brown_mushroom", "red_mushroom"};
 
     /**
      * Constructs a new itemblock instance with the associated block.

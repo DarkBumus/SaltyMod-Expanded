@@ -17,6 +17,7 @@ import static darkbum.saltymod.util.PressingRecipe.ore;
 import static darkbum.saltymod.util.PressingRecipe.stack;
 import static net.minecraft.init.Blocks.*;
 import static net.minecraft.init.Items.*;
+import static net.minecraft.init.Items.wheat;
 import static net.minecraftforge.oredict.OreDictionary.*;
 
 /**
@@ -66,6 +67,7 @@ public class ModPressRecipes {
         Block gilded_blackstone = etFuturumBlocks.get("gilded_blackstone");
 
         Item raw_ore = etFuturumItems.get("raw_ore");
+        Item efrdye = etFuturumItems.get("efrdye");
         Item honey_bottle = etFuturumItems.get("honey_bottle");
 
         addPressRecipe(stack(new ItemStack(stone)),
@@ -96,20 +98,20 @@ public class ModPressRecipes {
         addPressRecipe(stack(new ItemStack(gold_ore)),
             new boolean[]{raw_ore != null},
             new ItemStack(cobblestone),
-            new ItemStack(raw_ore, 1, 2),
+            new ItemStack(raw_ore, 2, 2),
             false,
             true,
             null);
         addPressRecipe(stack(new ItemStack(iron_ore)),
             new boolean[]{raw_ore != null},
             new ItemStack(cobblestone),
-            new ItemStack(raw_ore, 1, 1),
+            new ItemStack(raw_ore, 2, 1),
             false,
             true,
             null);
-        addPressRecipe(stack(new ItemStack(iron_ore)),
+        addPressRecipe(stack(new ItemStack(coal_ore)),
             new ItemStack(cobblestone),
-            new ItemStack(coal, 1, 0),
+            new ItemStack(coal, 2, 0),
             false,
             true,
             null);
@@ -123,13 +125,13 @@ public class ModPressRecipes {
 
         addPressRecipe(stack(new ItemStack(lapis_ore)),
             new ItemStack(cobblestone),
-            new ItemStack(dye, 3, 4),
+            new ItemStack(dye, 5, 4),
             false,
             true,
             null);
 
         addPressRecipe(ore("blockSandstone"),
-            new ItemStack(sand, 1, 0),
+            new ItemStack(sand, 4, 0),
             null,
             false,
             true,
@@ -149,13 +151,13 @@ public class ModPressRecipes {
 
         addPressRecipe(stack(new ItemStack(diamond_ore)),
             new ItemStack(cobblestone),
-            new ItemStack(diamond),
+            new ItemStack(diamond, 2, 0),
             false,
             true,
             null);
         addPressRecipe(stack(new ItemStack(redstone_ore)),
             new ItemStack(cobblestone),
-            new ItemStack(redstone, 3, 0),
+            new ItemStack(redstone, 5, 0),
             false,
             true,
             null);
@@ -173,7 +175,7 @@ public class ModPressRecipes {
             false,
             new ItemStack(bucket));
         addPressRecipe(stack(new ItemStack(glowstone)),
-            new ItemStack(glowstone_dust, 2, 0),
+            new ItemStack(glowstone_dust, 4, 0),
             null,
             false,
             true,
@@ -188,19 +190,19 @@ public class ModPressRecipes {
 
         addPressRecipe(stack(new ItemStack(emerald_ore)),
             new ItemStack(cobblestone),
-            new ItemStack(emerald),
+            new ItemStack(emerald, 2, 0),
             false,
             true,
             null);
         addPressRecipe(stack(new ItemStack(quartz_ore)),
             new ItemStack(netherrack),
-            new ItemStack(quartz),
+            new ItemStack(quartz, 2, 0),
             false,
             true,
             null);
 
         addPressRecipe(ore("blockQuartz"),
-            new ItemStack(netherrack),
+            null,
             new ItemStack(quartz, 4, 0),
             false,
             true,
@@ -245,6 +247,13 @@ public class ModPressRecipes {
             true,
             new ItemStack(potionitem, 1, 0));
 
+        addPressRecipe(stack(new ItemStack(dye, 1, 4)),
+            new ItemStack(efrdye, 1, 1),
+            new ItemStack(gold_nugget),
+            false,
+            true,
+            null);
+
         addPressRecipe(stack(new ItemStack(efrstone, 1, 2)),
             new boolean[]{efrstone != null},
             new ItemStack(efrstone, 1, 1),
@@ -284,7 +293,7 @@ public class ModPressRecipes {
 
         addPressRecipe(ore("blockSandstoneRed"),
             new boolean[]{red_sandstone != null, smooth_red_sandstone != null},
-            new ItemStack(sand, 1, 1),
+            new ItemStack(sand, 4, 1),
             null,
             false,
             true,
@@ -301,7 +310,7 @@ public class ModPressRecipes {
         addPressRecipe(stack(new ItemStack(nether_gold_ore)),
             new boolean[]{nether_gold_ore != null},
             new ItemStack(netherrack),
-            new ItemStack(gold_nugget, 3, 0),
+            new ItemStack(gold_nugget, 5, 0),
             false,
             true,
             null);
@@ -326,14 +335,14 @@ public class ModPressRecipes {
         addPressRecipe(stack(new ItemStack(copper_ore)),
             new boolean[]{copper_ore != null},
             new ItemStack(cobblestone),
-            new ItemStack(raw_ore, 3, 0),
+            new ItemStack(raw_ore, 5, 0),
             false,
             true,
             null);
         addPressRecipe(stack(new ItemStack(deepslate_copper_ore)),
             new boolean[]{deepslate_copper_ore != null, cobbled_deepslate != null},
             new ItemStack(cobbled_deepslate),
-            new ItemStack(raw_ore, 3, 0),
+            new ItemStack(raw_ore, 5, 0),
             false,
             true,
             null);
@@ -377,49 +386,49 @@ public class ModPressRecipes {
         addPressRecipe(stack(new ItemStack(deepslate_coal_ore)),
             new boolean[]{deepslate_coal_ore != null, cobbled_deepslate != null},
             new ItemStack(cobbled_deepslate),
-            new ItemStack(coal, 1, 0),
+            new ItemStack(coal, 2, 0),
             false,
             true,
             null);
         addPressRecipe(stack(new ItemStack(deepslate_iron_ore)),
             new boolean[]{deepslate_iron_ore != null, cobbled_deepslate != null},
             new ItemStack(cobbled_deepslate),
-            new ItemStack(raw_ore, 1, 1),
+            new ItemStack(raw_ore, 2, 1),
             false,
             true,
             null);
         addPressRecipe(stack(new ItemStack(deepslate_gold_ore)),
             new boolean[]{deepslate_gold_ore != null, cobbled_deepslate != null},
             new ItemStack(cobbled_deepslate),
-            new ItemStack(raw_ore, 1, 2),
+            new ItemStack(raw_ore, 2, 2),
             false,
             true,
             null);
         addPressRecipe(stack(new ItemStack(deepslate_redstone_ore)),
             new boolean[]{deepslate_redstone_ore != null, cobbled_deepslate != null},
             new ItemStack(cobbled_deepslate),
-            new ItemStack(redstone, 3, 0),
+            new ItemStack(redstone, 5, 0),
             false,
             true,
             null);
         addPressRecipe(stack(new ItemStack(deepslate_lapis_ore)),
             new boolean[]{deepslate_lapis_ore != null, cobbled_deepslate != null},
             new ItemStack(cobbled_deepslate),
-            new ItemStack(dye, 3, 4),
+            new ItemStack(dye, 5, 4),
             false,
             true,
             null);
         addPressRecipe(stack(new ItemStack(deepslate_diamond_ore)),
             new boolean[]{deepslate_diamond_ore != null, cobbled_deepslate != null},
             new ItemStack(cobbled_deepslate),
-            new ItemStack(diamond),
+            new ItemStack(diamond, 2, 0),
             false,
             true,
             null);
         addPressRecipe(stack(new ItemStack(deepslate_emerald_ore)),
             new boolean[]{deepslate_emerald_ore != null, cobbled_deepslate != null},
             new ItemStack(cobbled_deepslate),
-            new ItemStack(emerald),
+            new ItemStack(emerald, 2, 0),
             false,
             true,
             null);
@@ -434,10 +443,36 @@ public class ModPressRecipes {
         addPressRecipe(stack(new ItemStack(gilded_blackstone)),
             new boolean[]{blackstone != null},
             new ItemStack(blackstone, 1 ,0),
-            new ItemStack(gold_nugget, 3, 0),
+            new ItemStack(gold_nugget, 5, 0),
             false,
             true,
             null);
+
+        addPressRecipe(stack(new ItemStack(salt_ore)),
+            new ItemStack(cobblestone),
+            new ItemStack(salt, 3, 0),
+            false,
+            true,
+            null);
+        addPressRecipe(stack(new ItemStack(deepslate_salt_ore)),
+            new ItemStack(cobbled_deepslate),
+            new ItemStack(salt, 3, 0),
+            false,
+            true,
+            null);
+        addPressRecipe(stack(new ItemStack(salt_lake)),
+            new ItemStack(cobblestone),
+            new ItemStack(salt, 3, 0),
+            false,
+            true,
+            null);
+
+        addPressRecipe(stack(new ItemStack(dry_mud_brick)),
+            new ItemStack(bucket),
+            new ItemStack(wet_mud_brick, 1, 0),
+            false,
+            true,
+            new ItemStack(water_bucket));
 
         addPressRecipe(stack(new ItemStack(honeycomb)),
             new boolean[]{enableHoney, honey_bottle != null},
@@ -476,30 +511,12 @@ public class ModPressRecipes {
             true,
             new ItemStack(fizzy_drink));
 
-        addPressRecipe(stack(new ItemStack(salt_ore)),
-            new ItemStack(cobblestone),
-            new ItemStack(salt),
+        addPressRecipe(stack(new ItemStack(wheat)),
+            new boolean[]{enableDough},
+            new ItemStack(glass_bottle),
+            new ItemStack(dough),
             false,
             true,
-            null);
-        addPressRecipe(stack(new ItemStack(deepslate_salt_ore)),
-            new ItemStack(cobbled_deepslate),
-            new ItemStack(salt),
-            false,
-            true,
-            null);
-        addPressRecipe(stack(new ItemStack(salt_lake)),
-            new ItemStack(cobblestone),
-            new ItemStack(salt),
-            false,
-            true,
-            null);
-
-        addPressRecipe(stack(new ItemStack(dry_mud_brick)),
-            new ItemStack(bucket),
-            new ItemStack(wet_mud_brick, 1, 0),
-            false,
-            true,
-            new ItemStack(water_bucket));
+            new ItemStack(potionitem, 1, 0));
     }
 }
