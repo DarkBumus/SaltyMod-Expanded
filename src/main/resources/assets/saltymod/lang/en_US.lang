@@ -78,6 +78,9 @@ container.cooking_pot.output_locked=No Bowl
 tile.clay_oven.name=Clay Oven
 container.clay_oven=Clay Oven
 container.clay_oven.output_locked=No Shovel
+tile.kettle.name=Kettle
+container.kettle=Kettle
+container.kettle.output_locked=No Bottle
 
 tile.storage_crate_carrot.name=Carrot Crate
 tile.storage_crate_potato.name=Potato Crate

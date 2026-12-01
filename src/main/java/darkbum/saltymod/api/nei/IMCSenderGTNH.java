@@ -13,6 +13,9 @@ public class IMCSenderGTNH {
         sendHandler("darkbum.saltymod.api.nei.NEIOvenbakingRecipeHandler", "saltymod:clay_oven", 4);
         sendCatalyst(SaltyMod.MODID + ".clay_oven", "saltymod:clay_oven");
 
+        sendHandler("darkbum.saltymod.api.nei.NEIKettlebrewingRecipeHandler", "saltymod:kettle", 4);
+        sendCatalyst(SaltyMod.MODID + ".kettle", "saltymod:kettle");
+
         sendHandler("darkbum.saltymod.api.nei.NEIPressingRecipeHandler", "saltymod:press", 4);
         sendCatalyst(SaltyMod.MODID + ".press", "saltymod:press");
 

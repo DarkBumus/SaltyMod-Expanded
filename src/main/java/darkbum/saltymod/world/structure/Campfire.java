@@ -2,33 +2,44 @@ package darkbum.saltymod.world.structure;
 
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.registry.GameRegistry;
-import darkbum.saltymod.init.ModBlocks;
-import darkbum.saltymod.util.StructureUtils;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
-import net.minecraft.world.World;
-import darkbum.saltymod.util.StructureUtils.Rotation;
 
+import darkbum.saltymod.init.ModBlocks;
+import darkbum.saltymod.util.StructureBuilder;
+
+/** Logs around a fire, sunk one block into the ground. */
 public class Campfire {
 
-    public Campfire() {
+    public void place(StructureBuilder b) {
+        placeFoundation(b);
+        placeFire(b);
+
+        b.fillLogRow(0, 0, -2, 0, -4, ModBlocks.salt_crusted_oak_log, 8);
+        b.fillLogRow(2, 0, -6, 4, -6, ModBlocks.salt_crusted_oak_log, 4);
     }
 
-    public void placeAt(World world, int baseX, int baseY, int baseZ, Rotation rotation) {
-        // Y = -1 - 0
-        if (Loader.isModLoaded("campfirebackport")) {
-            Block campfire = GameRegistry.findBlock("campfirebackport", "campfire");
-            if (campfire != null) {
-                StructureUtils.place(world, baseX, baseY, baseZ, 3, -1, -3, rotation, Blocks.hay_block, 0);
-                StructureUtils.place(world, baseX, baseY, baseZ, 3, 0, -3, rotation, campfire, 3);
-            }
-        } else {
-            StructureUtils.place(world, baseX, baseY, baseZ, 3, -1, -3, rotation, Blocks.netherrack, 0);
-            StructureUtils.place(world, baseX, baseY, baseZ, 3, 0, -3, rotation, Blocks.fire, 0);
+    private void placeFoundation(StructureBuilder b) {
+        for (int dz = -2; dz >= -4; dz--) {
+            b.setIfAir(0, -1, dz, ModBlocks.salt_dirt_lite, 0);
         }
+        for (int dx = 2; dx <= 4; dx++) {
+            b.setIfAir(dx, -1, -6, ModBlocks.salt_dirt_lite, 0);
+        }
+        b.setIfAir(3, -2, -3, ModBlocks.salt_dirt_lite, 0);
+    }
 
-        // Y = 0
-        StructureUtils.fillRow(world, baseX, baseY, baseZ, 0, 0, -2, 0, -4, rotation, ModBlocks.salt_crusted_oak_log, StructureUtils.rotateLogMeta(8, rotation));
-        StructureUtils.fillRow(world, baseX, baseY, baseZ, 2, 0, -6, 4, -6, rotation, ModBlocks.salt_crusted_oak_log, StructureUtils.rotateLogMeta(4, rotation));
+    private void placeFire(StructureBuilder b) {
+        Block campfire = Loader.isModLoaded("campfirebackport")
+            ? GameRegistry.findBlock("campfirebackport", "campfire")
+            : null;
+
+        if (campfire != null) {
+            b.set(3, -1, -3, Blocks.hay_block, 0);
+            b.set(3, 0, -3, campfire, 3);
+        } else {
+            b.set(3, -1, -3, Blocks.netherrack, 0);
+            b.set(3, 0, -3, Blocks.fire, 0);
+        }
     }
 }

@@ -36,12 +36,21 @@ public class ModConfigurationWorldGeneration {
     public static int saltoreVeinSize;
 
     // Config Options WorldGenerationBiomes
+    public static boolean keepSeedParity;
+
     public static boolean enableSaltMarsh;
     public static int saltMarshBiomeID;
+    public static int saltMarshReplacementChance;
     public static int saltMarshBiomeWeight;
     public static int saltMarshWetness;
     public static boolean saltMarshAdditionalSaltOre;
     public static int saltMarshSaltOreFrequency;
+
+    public static boolean enableWetSavanna;
+    public static int wetSavannaBiomeID;
+    public static int wetSavannaPlateauBiomeID;
+    public static int wetSavannaReplacementChance;
+    public static int wetSavannaBiomeWeight;
 
     // Config Options WorldGenerationStructures
     public static boolean enableSaltLakes;
@@ -81,8 +90,16 @@ public class ModConfigurationWorldGeneration {
 
         config.setCategoryComment(categoryNameWorBio, categoryDescriptionWorBio);
 
+        keepSeedParity = config.getBoolean(
+            "01-keepSeedParity",
+            categoryNameWorBio,
+            true,
+            "Keeps seed parity with 1.7.10-Vanilla intact. That means that seeds will generally look the same, though some single biomes will be replaced."
+            + "If you have mods that already break this feature, you can set this to false, otherwise, and if you care about seed parity, set this to true."
+            + "\n");
+
         enableSaltMarsh = config.getBoolean(
-            "01-enableSaltMarsh",
+            "02-enableSaltMarsh",
             categoryNameWorBio,
             true,
             enableFeatures
@@ -91,23 +108,33 @@ public class ModConfigurationWorldGeneration {
             + "\nMarsh Reeds"
             + "\n");
         saltMarshBiomeID = config.getInt(
-            "02-saltMarshBiomeID",
+            "03-saltMarshBiomeID",
             categoryNameWorBio,
             40,
-            0,
+            -1,
             255,
-            "Sets the Biome ID of the Salt Marsh Biome, setting this to \"-1\" completely disables the Biome"
+            "Sets the Biome ID of the Salt Marsh Biome. Setting this to \"-1\" completely disables the Biome"
+            + "\n");
+        saltMarshReplacementChance = config.getInt(
+            "04-saltMarshReplacementChance",
+            categoryNameWorBio,
+            80,
+            0,
+            100,
+            "Sets the percentage value of how many ocean-adjacent Swampland biomes will be replaced by Salt Marshes"
+            + "Only relevant for when 01-keepSeedParity=true!"
             + "\n");
         saltMarshBiomeWeight = config.getInt(
-            "03-saltMarshBiomeWeight",
+            "05-saltMarshBiomeWeight",
             categoryNameWorBio,
             10,
             1,
             50,
             "Regulates the generation chance of Salt Marsh Biomes"
+            + "Only relevant for when 01-keepSeedParity=false!"
             + "\n");
         saltMarshWetness = config.getInt(
-            "04-saltMarshWetness",
+            "06-saltMarshWetness",
             categoryNameWorBio,
             2,
             0,
@@ -115,18 +142,61 @@ public class ModConfigurationWorldGeneration {
             "Regulates the generation of extra lakes in the Salt Marsh Biome. The higher the number, the more lakes will generate. Careful, this is quite sensitive."
             + "\n");
         saltMarshAdditionalSaltOre = config.getBoolean(
-            "05-saltMarshAdditionalSaltOre",
+            "07-saltMarshAdditionalSaltOre",
             categoryNameWorBio,
             true,
             "Enables additional Salt Ore Generation in Salt Marsh Biomes"
             + "\n");
         saltMarshSaltOreFrequency = config.getInt(
-            "06-saltMarshSaltOreFrequency",
+            "08-saltMarshSaltOreFrequency",
             categoryNameWorBio,
             4,
             1,
             10,
             "Regulates the frequency of the additional Salt Ore Generation in Salt Marsh Biomes"
+            + "\n");
+
+        enableWetSavanna = config.getBoolean(
+            "09-enableWetSavanna",
+            categoryNameWorBio,
+            true,
+            enableFeatures
+            + "Wet Savanna"
+            + "Wet Savanna Plateau"
+            + "\n");
+        wetSavannaBiomeID = config.getInt(
+            "10-wetSavannaBiomeID",
+            categoryNameWorBio,
+            41,
+            -1,
+            255,
+            "Sets the Biome ID of Wet Savanna Biome. Setting this to \"-1\" completely disables the Biome"
+            + "\n");
+        wetSavannaPlateauBiomeID = config.getInt(
+            "11-wetSavannaPlateauBiomeID",
+            categoryNameWorBio,
+            42,
+            -1,
+            255,
+            "Sets the Biome ID of Wet Savanna Plateau Biome. Setting this to \"-1\" completely disables the Biome"
+            + "\n");
+        wetSavannaReplacementChance = config.getInt(
+            "12-wetSavannaReplacementChance",
+            categoryNameWorBio,
+            20,
+            0,
+            100,
+            "Sets the percentage value of how many non-mutated Savanna biomes will be replaced by Wet Savannas"
+            + "Only relevant for when 01-keepSeedParity=true!"
+            + "\n");
+        wetSavannaBiomeWeight = config.getInt(
+            "13-wetSavannaBiomeWeight",
+            categoryNameWorBio,
+            10,
+            1,
+            50,
+            "Regulates the generation chance of Wet Savanna Biomes"
+            + "Only relevant for when 01-keepSeedParity=false!"
             + "\n");
 
         config.setCategoryComment(categoryNameWorStr, categoryDescriptionWorStr);
@@ -186,9 +256,9 @@ public class ModConfigurationWorldGeneration {
         brickmakerCampFrequency = config.getInt(
             "08-brickmakerCampFrequency",
             categoryNameWorStr,
-            20,
             10,
-            50,
+            1,
+            30,
             "Regulates the frequency of the Brickmaker Camp Generation in Salt Marsh Biomes. The higher the number, the rarer the spawn."
             + "\n");
     }

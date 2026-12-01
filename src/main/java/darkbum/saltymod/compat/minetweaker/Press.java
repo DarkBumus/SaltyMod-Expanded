@@ -4,6 +4,8 @@ package darkbum.saltymod.compat.minetweaker;
 import java.util.ArrayList;
 import java.util.List;
 
+import darkbum.saltymod.util.IIngredientMatcher;
+import darkbum.saltymod.util.IngredientMatchers;
 import minetweaker.MineTweakerAPI;
 import minetweaker.api.item.IIngredient;
 import minetweaker.api.item.IItemStack;
@@ -129,8 +131,8 @@ public class Press {
             );
         }
 
-        PressingRecipe.IIngredientMatcher matcher =
-            new PressingRecipe.MultiStackIngredient(inputStacks);
+        IIngredientMatcher matcher =
+            new IngredientMatchers.MultiStackIngredient(inputStacks);
 
         PressingRecipe.PressRecipe recipe =
             new PressingRecipe.PressRecipe(

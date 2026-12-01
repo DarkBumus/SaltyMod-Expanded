@@ -7,6 +7,7 @@ import codechicken.nei.recipe.GuiRecipe;
 import codechicken.nei.recipe.TemplateRecipeHandler;
 import darkbum.saltymod.SaltyMod;
 import darkbum.saltymod.inventory.gui.GuiPress;
+import darkbum.saltymod.util.IngredientMatchers;
 import darkbum.saltymod.util.PressingRecipe;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.resources.I18n;
@@ -38,15 +39,15 @@ public class NEIPressingRecipeHandler extends TemplateRecipeHandler {
             this.mill = recipe.requiresMill();
             this.ingreds = new ArrayList<>();
 
-            if (recipe.input() instanceof PressingRecipe.MultiStackIngredient multiStackIngredient) {
+            if (recipe.input() instanceof IngredientMatchers.MultiStackIngredient multiStackIngredient) {
                 ingreds.add(new PositionedStack(
                     multiStackIngredient.stacks(),
                     75,
                     6
                 ));
-            } else if (recipe.input() instanceof PressingRecipe.StackIngredient stackIngredient) {
+            } else if (recipe.input() instanceof IngredientMatchers.StackIngredient stackIngredient) {
                 ingreds.add(new PositionedStack(stackIngredient.stack(), 75, 6));
-            } else if (recipe.input() instanceof PressingRecipe.OreIngredient oreIngredient) {
+            } else if (recipe.input() instanceof IngredientMatchers.OreIngredient oreIngredient) {
                 ingreds.add(new PositionedStack(
                     oreIngredient.getOres(),
                     75,

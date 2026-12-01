@@ -40,6 +40,16 @@ import static net.minecraft.init.Items.*;
  */
 public class BlockUtils {
 
+    private static final int[] FRONT_SIDE = {3, 4, 2, 5};
+
+    public static int getFrontSide(int meta) {
+        return FRONT_SIDE[meta & 3];
+    }
+
+    public static int getBackSide(int meta) {
+        return FRONT_SIDE[(meta + 2) & 3];
+    }
+
     /**
      * Sets the block metadata based on the direction the player is facing when placing the block.
      *
@@ -98,7 +108,7 @@ public class BlockUtils {
     }
 
     /**
-     * Checks for entities in close proximity to a specified block and applies
+     * Checks for entities in proximity to a specified block and applies
      * salt-based damage to vulnerable entities.
      */
     public static void checkAndDamageNearbyEntities(World world, int x, int y, int z, Block sourceBlock) {
@@ -412,6 +422,12 @@ public class BlockUtils {
     }
 
     public static void propertiesCookingPot(Block block) {
+        block.setHardness(0.5f);
+        block.setResistance(6.0f);
+        block.setStepSound(soundTypeCookingPot);
+    }
+
+    public static void propertiesKettle(Block block) {
         block.setHardness(0.5f);
         block.setResistance(6.0f);
         block.setStepSound(soundTypeCookingPot);

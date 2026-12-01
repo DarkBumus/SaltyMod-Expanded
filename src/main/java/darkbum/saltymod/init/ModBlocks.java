@@ -65,6 +65,7 @@ public class ModBlocks {
     public static Block press;
     public static Block cooking_pot;
     public static Block clay_oven;
+    public static Block kettle;
     public static Block storage_crate;
     public static Block storage_barrel;
     public static Block storage_sack;
@@ -127,6 +128,7 @@ public class ModBlocks {
         mill = new BlockMill("mill", tab);
         cooking_pot = new BlockCookingPot("cooking_pot", tab);
         clay_oven = new BlockClayOven("clay_oven", tab);
+        kettle = new BlockKettle("kettle", tab);
 
         storage_crate = new BlockStorageCrate("storage_crate", tab);
         storage_barrel = new BlockStorageBarrel("storage_barrel", tab);
@@ -183,6 +185,7 @@ public class ModBlocks {
         registerBlock(mill, "mill", enableMachines);
         registerBlock(cooking_pot, ItemBlockCookingPot.class, "cooking_pot", enableMachines);
         registerBlock(clay_oven, ItemBlockClayOven.class, "clay_oven", enableMachines);
+        registerBlock(kettle, ItemBlockKettle.class, "kettle", enableMachines);
         registerBlock(storage_crate, ItemBlockStorageCrate.class, "storage_crate", enableStorageBlocks);
         registerBlock(storage_barrel, ItemBlockStorageBarrel.class, "storage_barrel", enableStorageBlocks);
         registerBlock(storage_sack, ItemBlockStorageSack.class, "storage_sack", enableStorageBlocks);

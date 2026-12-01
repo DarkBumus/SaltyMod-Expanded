@@ -1,10 +1,11 @@
 package darkbum.saltymod.dispenser;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockDispenser;
+import net.minecraft.block.material.Material;
 import net.minecraft.dispenser.IBehaviorDispenseItem;
 import net.minecraft.dispenser.IBlockSource;
 import net.minecraft.entity.item.EntityItem;
-import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
@@ -31,15 +32,14 @@ public class DispenserBehaviorBottle implements IBehaviorDispenseItem {
     @Override
     public ItemStack dispense(IBlockSource source, ItemStack stack) {
         World world = source.getWorld();
-        EnumFacing facing = EnumFacing.getFront(source.getBlockMetadata());
+        EnumFacing facing = BlockDispenser.func_149937_b(source.getBlockMetadata());
         int x = source.getXInt() + facing.getFrontOffsetX();
         int y = source.getYInt() + facing.getFrontOffsetY();
         int z = source.getZInt() + facing.getFrontOffsetZ();
 
         Block blockInFront = world.getBlock(x, y, z);
 
-        if (stack.getItem() == Items.glass_bottle &&
-            (blockInFront == Blocks.water || blockInFront == Blocks.flowing_water)) {
+        if (stack.getItem() == Items.glass_bottle && blockInFront.getMaterial() == Material.water) {
 
             ItemStack waterBottle = new ItemStack(Items.potionitem, 1, 0);
 

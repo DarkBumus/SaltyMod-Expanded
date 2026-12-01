@@ -37,13 +37,13 @@ public class GuiPress extends GuiContainer {
         drawTexturedModalRect(x, y, 0, 0, xSize, ySize);
 
         if (tileEntityPress.isRunning()) {
-            int progress = tileEntityPress.getPressProgressScale(16);
+            int progress = tileEntityPress.getProgressScale(16);
 
             drawTexturedModalRect(x + 73, y + 40, 176, 14, progress, 8);
             drawTexturedModalRect(x + 88 + (15 - progress), y + 40, 191 + (15 - progress), 14, progress, 8);
         }
 
-        if (tileEntityPress.isHeaterNearby) {
+        if (tileEntityPress.isHeated()) {
             drawTexturedModalRect(x + 63, y + 18, 176, 0, 14, 14);
         }
 
@@ -63,7 +63,7 @@ public class GuiPress extends GuiContainer {
             && mouseY >= y + 18 && mouseY < y + 32) {
 
             String tooltip = I18n.format(
-                tileEntityPress.isHeaterNearby
+                tileEntityPress.isHeated()
                     ? "container.press.heat"
                     : "container.press.no_heat"
             );

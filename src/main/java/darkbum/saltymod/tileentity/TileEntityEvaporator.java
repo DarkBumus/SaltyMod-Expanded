@@ -6,11 +6,8 @@ import net.minecraft.block.BlockDynamicLiquid;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
-import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NBTTagList;
-import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityFurnace;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
@@ -32,11 +29,10 @@ import java.util.Objects;
 import static darkbum.saltymod.block.BlockEvaporator.*;
 import static darkbum.saltymod.common.config.ModConfigurationBlocks.*;
 
-public class TileEntityEvaporator extends TileEntity implements ISidedInventory, IFluidHandler {
+public class TileEntityEvaporator extends TileEntityMachine implements IFluidHandler {
 
     private static final int[] slotsBottom = new int[] { 0, 1 };
     private static final int[] slotsSides = new int[] { 1 };
-    private ItemStack[] invSlots = new ItemStack[2];
 
     public int burningTime;
     public int currentItemBurnTime;
@@ -49,20 +45,15 @@ public class TileEntityEvaporator extends TileEntity implements ISidedInventory,
     private int steamLevel;
     public int pressure;
 
-    private String inventoryName;
-
     private int redSS;
 
     public final int maxCap = 1000 * evaporatorVolume;
     public FluidTank tank = new FluidTank(maxCap);
 
-    public String getInventoryName() {
-        return hasCustomInventoryName() ? inventoryName : "container.evaporator";
-    }
+    public TileEntityEvaporator() { super(2); }
 
-    public boolean hasCustomInventoryName() {
-        return (inventoryName != null && !inventoryName.isEmpty());
-    }
+    @Override
+    protected String getDefaultName() { return "container.evaporator"; }
 
     public void updateEntity() {
         if (!worldObj.isRemote) {
@@ -112,14 +103,14 @@ public class TileEntityEvaporator extends TileEntity implements ISidedInventory,
             }
             liquidID = (tank.getFluid() != null) ? tank.getFluid().getFluidID() : 0;
             liquidLevel = (tank.getFluid() != null) ? tank.getFluidAmount() : 0;
-            if (burningTime != 0 || (invSlots[1] != null && !isFluidTankEmpty())) {
+            if (burningTime != 0 || (inventory[1] != null && !isFluidTankEmpty())) {
                 if (burningTime == 0 && canEvaporate() && !liquid) {
-                    currentItemBurnTime = burningTime = TileEntityFurnace.getItemBurnTime(invSlots[1]);
+                    currentItemBurnTime = burningTime = TileEntityFurnace.getItemBurnTime(inventory[1]);
                     if (burningTime > 0) {
                         teUpdate = true;
-                        if (invSlots[1] != null) {
-                            (invSlots[1]).stackSize--;
-                            if ((invSlots[1]).stackSize == 0) invSlots[1] = Objects.requireNonNull(invSlots[1].getItem()).getContainerItem(invSlots[1]);
+                        if (inventory[1] != null) {
+                            (inventory[1]).stackSize--;
+                            if ((inventory[1]).stackSize == 0) inventory[1] = Objects.requireNonNull(inventory[1].getItem()).getContainerItem(inventory[1]);
                         }
                     }
                 }
@@ -208,10 +199,10 @@ public class TileEntityEvaporator extends TileEntity implements ISidedInventory,
                 tank.getFluid()
                     .getFluid());
         if (itemstack == null) return false;
-        if (invSlots[0] == null) return true;
-        if (!invSlots[0].isItemEqual(itemstack)) return false;
-        int result = (invSlots[0]).stackSize + itemstack.stackSize;
-        return (result <= getInventoryStackLimit() && result <= invSlots[0].getMaxStackSize());
+        if (inventory[0] == null) return true;
+        if (!inventory[0].isItemEqual(itemstack)) return false;
+        int result = (inventory[0]).stackSize + itemstack.stackSize;
+        return (result <= getInventoryStackLimit() && result <= inventory[0].getMaxStackSize());
     }
 
     public void evaporate() {
@@ -220,10 +211,10 @@ public class TileEntityEvaporator extends TileEntity implements ISidedInventory,
                 .getEvaporateItemStack(
                     tank.getFluid()
                         .getFluid());
-            if (invSlots[0] == null) {
-                invSlots[0] = itemstack.copy();
-            } else if (invSlots[0].isItemEqual(itemstack)) {
-                (invSlots[0]).stackSize += itemstack.stackSize;
+            if (inventory[0] == null) {
+                inventory[0] = itemstack.copy();
+            } else if (inventory[0].isItemEqual(itemstack)) {
+                (inventory[0]).stackSize += itemstack.stackSize;
             }
         }
     }
@@ -256,110 +247,48 @@ public class TileEntityEvaporator extends TileEntity implements ISidedInventory,
         return MathHelper.ceiling_float_int(((float) (liquidLevel * scale) / maxCap));
     }
 
-    public ItemStack getStackInSlot(int slot) {
-        return invSlots[slot];
-    }
-
-    public ItemStack decrStackSize(int slot, int amt) {
-        if (invSlots[slot] != null) {
-            if ((invSlots[slot]).stackSize <= amt) {
-                ItemStack itemStack = invSlots[slot];
-                invSlots[slot] = null;
-                return itemStack;
-            }
-            ItemStack itemstack = invSlots[slot].splitStack(amt);
-            if ((invSlots[slot]).stackSize == 0) invSlots[slot] = null;
-            return itemstack;
-        }
-        return null;
-    }
-
-    public ItemStack getStackInSlotOnClosing(int slot) {
-        if (invSlots[slot] != null) {
-            ItemStack itemstack = invSlots[slot];
-            invSlots[slot] = null;
-            return itemstack;
-        }
-        return null;
-    }
-
-    public void setInventorySlotContents(int slot, ItemStack stack) {
-        invSlots[slot] = stack;
-        if (stack != null && stack.stackSize > getInventoryStackLimit()) stack.stackSize = getInventoryStackLimit();
-    }
-
-    public int getInventoryStackLimit() {
-        return 64;
-    }
-
-    public int getSizeInventory() {
-        return invSlots.length;
-    }
-
-    public boolean isUseableByPlayer(EntityPlayer player) {
-        return (worldObj.getTileEntity(xCoord, yCoord, zCoord) == this
-            && player.getDistanceSq(xCoord + 0.5D, yCoord + 0.5D, zCoord + 0.5D) <= 64.0D);
-    }
-
-    public void openInventory() {}
-
-    public void closeInventory() {}
-
+    @Override
     public boolean isItemValidForSlot(int slot, ItemStack stack) {
         return (slot == 1 && TileEntityFurnace.isItemFuel(stack));
     }
 
+    @Override
     public int[] getAccessibleSlotsFromSide(int side) {
         return (side == 0) ? slotsBottom : ((side != 1) ? slotsSides : new int[0]);
     }
 
+    @Override
     public boolean canInsertItem(int slot, ItemStack stack, int side) {
         return isItemValidForSlot(slot, stack);
     }
 
+    @Override
     public boolean canExtractItem(int slot, ItemStack stack, int side) {
         return (side != 0 || slot != 1 || stack.getItem() == Items.bucket);
     }
 
+    @Override
     public void readFromNBT(NBTTagCompound nbt) {
         super.readFromNBT(nbt);
-        NBTTagList inv_tags = nbt.getTagList("Items", 10);
-        invSlots = new ItemStack[getSizeInventory()];
-        for (int i = 0; i < inv_tags.tagCount(); i++) {
-            NBTTagCompound tag = inv_tags.getCompoundTagAt(i);
-            byte b0 = tag.getByte("Slot");
-            if (b0 >= 0 && b0 < invSlots.length) invSlots[b0] = ItemStack.loadItemStackFromNBT(tag);
-        }
         burningTime = nbt.getShort("BurnTime");
         evaporateTime = nbt.getShort("CookTime");
         currentItemBurnTime = nbt.getShort("ItemBurnTime");
         steamLevel = nbt.getShort("SteamLevel");
         readTankFromNBT(nbt);
-        if (nbt.hasKey("CustomName", 8)) inventoryName = nbt.getString("CustomName");
     }
 
     protected void readTankFromNBT(NBTTagCompound nbt) {
         if (nbt.hasKey("Tank")) tank.readFromNBT(nbt.getCompoundTag("Tank"));
     }
 
+    @Override
     public void writeToNBT(NBTTagCompound nbt) {
         super.writeToNBT(nbt);
         nbt.setShort("BurnTime", (short) burningTime);
         nbt.setShort("CookTime", (short) evaporateTime);
         nbt.setShort("ItemBurnTime", (short) currentItemBurnTime);
         nbt.setShort("SteamLevel", (short) steamLevel);
-        NBTTagList taglist = new NBTTagList();
-        for (int i = 0; i < invSlots.length; i++) {
-            if (invSlots[i] != null) {
-                NBTTagCompound tag = new NBTTagCompound();
-                tag.setByte("Slot", (byte) i);
-                invSlots[i].writeToNBT(tag);
-                taglist.appendTag(tag);
-            }
-        }
-        nbt.setTag("Items", taglist);
         writeTankToNBT(nbt);
-        if (hasCustomInventoryName()) nbt.setString("CustomName", inventoryName);
     }
 
     protected void writeTankToNBT(NBTTagCompound nbt) {

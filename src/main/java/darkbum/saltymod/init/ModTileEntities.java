@@ -23,5 +23,6 @@ public class ModTileEntities {
         registerTileEntity(TileEntityPress.class, enableMachines);
         registerTileEntity(TileEntityCookingPot.class, enableMachines);
         registerTileEntity(TileEntityClayOven.class, enableMachines);
+        registerTileEntity(TileEntityKettle.class, enableMachines);
     }
 }

@@ -5,7 +5,9 @@ import darkbum.saltymod.creativetab.TabSaltItems;
 import darkbum.saltymod.event.*;
 import darkbum.saltymod.network.SaltFlowerDirtMessage;
 import darkbum.saltymod.network.SaltFlowerSandMessage;
+import darkbum.saltymod.event.WorldTypeInitBiomeGensEventHandler;
 import darkbum.saltymod.world.entity.HornedSheepSpawns;
+import darkbum.saltymod.world.worldgen.DeferredCampGenerator;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
@@ -118,6 +120,9 @@ public class CommonProxy {
         register(new RainMakerEventHandler());
         register(new TextureStitchEventHandler());
         register(new TickEventHandler());
+        register(new WorldTypeInitBiomeGensEventHandler());
+
+        register(new DeferredCampGenerator());
     }
 
     /**
@@ -127,7 +132,9 @@ public class CommonProxy {
         MinecraftForge.EVENT_BUS.register(handler);
         FMLCommonHandler.instance().bus().register(handler);
 
-        if(handler instanceof MapGenInitEventHandler || handler instanceof PopulateChunkEventHandler) {
+        if(handler instanceof MapGenInitEventHandler ||
+           handler instanceof PopulateChunkEventHandler ||
+           handler instanceof WorldTypeInitBiomeGensEventHandler) {
             MinecraftForge.TERRAIN_GEN_BUS.register(handler);
         }
     }

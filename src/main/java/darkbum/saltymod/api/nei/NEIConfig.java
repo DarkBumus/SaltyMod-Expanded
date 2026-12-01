@@ -49,6 +49,7 @@ public class NEIConfig implements IConfigureNEI {
         if(FMLCommonHandler.instance().getSide().isClient()) {
             NEIPotcookingRecipeHandler potcookingHandler = new NEIPotcookingRecipeHandler();
             NEIOvenbakingRecipeHandler ovenbakingHandler = new NEIOvenbakingRecipeHandler();
+            NEIKettlebrewingRecipeHandler kettlebrewingRecipeHandler = new NEIKettlebrewingRecipeHandler();
             NEIPressingRecipeHandler pressingHandler = new NEIPressingRecipeHandler();
             NEIEvaporatingRecipeHandler evaporatingHandler = new NEIEvaporatingRecipeHandler();
 
@@ -57,6 +58,9 @@ public class NEIConfig implements IConfigureNEI {
 
             API.registerRecipeHandler(ovenbakingHandler);
             API.registerUsageHandler(ovenbakingHandler);
+
+            API.registerRecipeHandler(kettlebrewingRecipeHandler);
+            API.registerUsageHandler(kettlebrewingRecipeHandler);
 
             API.registerRecipeHandler(pressingHandler);
             API.registerUsageHandler(pressingHandler);

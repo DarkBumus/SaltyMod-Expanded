@@ -17,101 +17,34 @@ public class PressingRecipe {
         return pressBase;
     }
 
-    /**
-     * Interface for input ingredient matching.
-     */
-    public interface IIngredientMatcher {
-        boolean matches(ItemStack stack);
+    public static IngredientMatchers.StackIngredient stack(ItemStack stack) {
+        return IngredientMatchers.stack(stack);
     }
 
-    /**
-     * Ingredient matcher for specific ItemStacks.
-     */
-    @Desugar
-    public record StackIngredient(ItemStack stack) implements IIngredientMatcher {
-
-        @Override
-        public boolean matches(ItemStack input) {
-            return areStacksEqual(stack, input);
-        }
+    public static IngredientMatchers.OreIngredient ore(String name) {
+        return IngredientMatchers.ore(name);
     }
 
-        /**
-         * Ingredient matcher for multiple alternative ItemStacks.
-         */
+    public List<RemovedRecipe<PressRecipe>> removeRecipesByInput(ItemStack input) {
+        List<RemovedRecipe<PressRecipe>> removedRecipes = new ArrayList<>();
 
-        @Desugar
-        public record MultiStackIngredient(List<ItemStack> stacks) implements IIngredientMatcher {
-            public MultiStackIngredient(List<ItemStack> stacks) {
-                this.stacks = new ArrayList<>();
+        for (int i = recipes.size() - 1; i >= 0; i--) {
+            PressRecipe recipe = recipes.get(i);
 
-                for (ItemStack stack : stacks) {
-                    this.stacks.add(stack.copy());
-                }
-            }
-
-            @Override
-            public boolean matches(ItemStack input) {
-                for (ItemStack stack : stacks) {
-                    if (areStacksEqual(stack, input)) {
-                        return true;
-                    }
-                }
-
-                return false;
-            }
-
-            @Override
-            public List<ItemStack> stacks() {
-                List<ItemStack> result = new ArrayList<>();
-
-                for (ItemStack stack : stacks) {
-                    result.add(stack.copy());
-                }
-
-                return result;
+            if (recipe.input() != null && recipe.input().matches(input)) {
+                removedRecipes.add(new RemovedRecipe<>(i, recipe));
+                recipes.remove(i);
             }
         }
 
-    /**
-     * Ingredient matcher for OreDictionary entries.
-     */
-    public static class OreIngredient implements IIngredientMatcher {
-        private final String oreName;
-
-        public OreIngredient(String oreName) {
-            this.oreName = oreName;
-        }
-
-        @Override
-        public boolean matches(ItemStack input) {
-            List<ItemStack> ores = OreDictionary.getOres(oreName);
-
-            for (ItemStack oreStack : ores) {
-                if (input != null && areStacksEqual(oreStack, input)) {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        public List<ItemStack> getOres() {
-            return OreDictionary.getOres(oreName);
-        }
+        Collections.reverse(removedRecipes);
+        return removedRecipes;
     }
 
-    /**
-     * Creates a StackIngredient matcher.
-     */
-    public static StackIngredient stack(ItemStack stack) {
-        return new StackIngredient(stack);
-    }
-
-    /**
-     * Creates an OreIngredient matcher.
-     */
-    public static OreIngredient ore(String name) {
-        return new OreIngredient(name);
+    public void restoreRecipes(List<RemovedRecipe<PressRecipe>> removedRecipes) {
+        for (RemovedRecipe<PressRecipe> removed : removedRecipes) {
+            recipes.add(Math.min(removed.index(), recipes.size()), removed.recipe());
+        }
     }
 
     /**
@@ -186,32 +119,6 @@ public class PressingRecipe {
         }
     }
 
-    public List<RemovedRecipe> removeRecipesByInput(ItemStack input) {
-        List<RemovedRecipe> removedRecipes = new ArrayList<>();
-
-        for (int i = recipes.size() - 1; i >= 0; i--) {
-            PressRecipe recipe = recipes.get(i);
-
-            if (recipe.input() != null && recipe.input().matches(input)) {
-                removedRecipes.add(new RemovedRecipe(i, recipe));
-                recipes.remove(i);
-            }
-        }
-
-        Collections.reverse(removedRecipes);
-        return removedRecipes;
-    }
-
-    /**
-     * Restores previously removed recipes at their original positions.
-     */
-    public void restoreRecipes(List<RemovedRecipe> removedRecipes) {
-        for (RemovedRecipe removed : removedRecipes) {
-            int index = Math.min(removed.index(), recipes.size());
-            recipes.add(index, removed.recipe());
-        }
-    }
-
     @SuppressWarnings("unused")
     private static boolean areOutputsEqual(
         ItemStack stack1,
@@ -225,17 +132,12 @@ public class PressingRecipe {
             && ItemStack.areItemStackTagsEqual(stack1, stack2);
     }
 
-    @Desugar
-    public record RemovedRecipe(int index, PressRecipe recipe) {
-    }
-
     /**
      * Returns all registered recipes.
      */
     public List<PressRecipe> getRecipes() {
         return Collections.unmodifiableList(recipes);
     }
-
 
     /**
      * Retrieves a matching recipe, including machine and vessel requirements.
@@ -273,18 +175,5 @@ public class PressingRecipe {
         }
 
         return null;
-    }
-
-
-    /**
-     * Compares two ItemStacks.
-     */
-    private static boolean areStacksEqual(ItemStack stack1, ItemStack stack2) {
-        if (stack1 == null || stack2 == null) return false;
-
-        return stack2.getItem() == stack1.getItem()
-            && (stack1.getItemDamage() == WILDCARD_VALUE
-            || stack2.getItemDamage() == stack1.getItemDamage())
-            && ItemStack.areItemStackTagsEqual(stack1, stack2);
     }
 }

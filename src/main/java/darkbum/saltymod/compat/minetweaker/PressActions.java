@@ -4,6 +4,7 @@ package darkbum.saltymod.compat.minetweaker;
 import java.util.ArrayList;
 import java.util.List;
 
+import darkbum.saltymod.util.RemovedRecipe;
 import minetweaker.IUndoableAction;
 
 import net.minecraft.item.ItemStack;
@@ -64,7 +65,7 @@ public class PressActions {
 
         private final ItemStack input;
 
-        private List<PressingRecipe.RemovedRecipe> removedRecipes =
+        private List<RemovedRecipe<PressingRecipe.PressRecipe>> removedRecipes =
             new ArrayList<>();
 
         public RemoveRecipeAction(ItemStack input) {

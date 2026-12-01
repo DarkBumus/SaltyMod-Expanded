@@ -15,19 +15,13 @@ import darkbum.saltymod.init.ModBlocks;
 
 public class SaltMarshDecorator {
 
-    private final WorldGenMinable worldGenSaltOre = new WorldGenMinable(
-        ModBlocks.salt_ore,
-        ModConfigurationWorldGeneration.saltoreVeinSize,
-        Blocks.stone);
+    private final WorldGenMinable worldGenSaltOre = new WorldGenMinable(ModBlocks.salt_ore, ModConfigurationWorldGeneration.saltoreVeinSize, Blocks.stone);
     private final WorldGenLakesMod worldGenLakesMod = new WorldGenLakesMod(Blocks.water, ModBlocks.mineral_mud, 4, 62, 62);
     private final WorldGenMineralMud worldGenMineralMud = new WorldGenMineralMud(5);
     private final WorldGenSaltTree worldGenSaltTree = new WorldGenSaltTree(false, 3);
-    private final WorldGenSaltLogs worldGenSaltLogs = new WorldGenSaltLogs(false, 3);
-    private final WorldGenSaltBigTree worldGenSaltBigTree = new WorldGenSaltBigTree(false, false);
-    private final WorldGenSaltMarshPlants worldGenSaltMarshPlants = new WorldGenSaltMarshPlants(64);
+    private final WorldGenSaltLogs worldGenSaltLogs = new WorldGenSaltLogs(false, 3);private final WorldGenSaltMarshPlants worldGenSaltMarshPlants = new WorldGenSaltMarshPlants(64);
     private final WorldGenSaltwort worldGenSaltwort = new WorldGenSaltwort(32);
     private final WorldGenAlliumMod worldGenAlliumMod = new WorldGenAlliumMod(16);
-    private final WorldGenBrickmakerCamp worldGenBrickmakerCamp = new WorldGenBrickmakerCamp();
     private final WorldGenMarshReeds worldGenMarshReeds = new WorldGenMarshReeds();
     private final WorldGenWaterlily worldGenWaterlily = new WorldGenWaterlily();
     private final WorldGenReed worldGenReed = new WorldGenReed();
@@ -73,11 +67,11 @@ public class SaltMarshDecorator {
         passZ = z + offsetXZ(rand);
         worldGenAlliumMod.generate(world, rand, passX, world.getTopSolidOrLiquidBlock(passX, passZ), passZ);
 
-        if(ModConfigurationWorldGeneration.enableBrickmakerCamp) {
+        if (ModConfigurationWorldGeneration.enableBrickmakerCamp) {
             passX = x + offsetXZ(rand);
             passZ = z + offsetXZ(rand);
             if (rand.nextInt(ModConfigurationWorldGeneration.brickmakerCampFrequency) == 0) {
-                worldGenBrickmakerCamp.generate(world, rand, passX, world.getTopSolidOrLiquidBlock(passX, passZ), passZ);
+                DeferredCampGenerator.schedule(world, passX, passZ, rand.nextLong());
             }
         }
 
@@ -91,12 +85,6 @@ public class SaltMarshDecorator {
         passZ = z + offsetXZ(rand);
         if (rand.nextInt(5) == 0) {
             worldGenSaltLogs.generate(world, rand, passX, world.getTopSolidOrLiquidBlock(passX, passZ), passZ);
-        }
-
-        passX = x + offsetXZ(rand);
-        passZ = z + offsetXZ(rand);
-        if (rand.nextInt(30) == 0) {
-            worldGenSaltBigTree.generate(world, rand, passX, world.getTopSolidOrLiquidBlock(passX, passZ), passZ);
         }
 
         for (pass = 0; pass < 4; ++pass) {

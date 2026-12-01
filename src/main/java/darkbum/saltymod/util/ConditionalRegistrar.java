@@ -196,20 +196,20 @@ public final class ConditionalRegistrar {
      * @param xpChance the chance to gain experience from the recipe
      * @param ingredients the ingredient matchers for the recipe
      */
-    public static void addPotRecipe(ItemStack output, boolean[] conditions, boolean requiresHeater, float xpChance, boolean isBucketRecipe, PotcookingRecipe.IIngredientMatcher... ingredients) {
+    public static void addPotRecipe(ItemStack output, boolean[] conditions, boolean requiresHeater, float xpChance, boolean isBucketRecipe, IIngredientMatcher... ingredients) {
         if (checkConditions(conditions)) return;
         PotcookingRecipe.cooking().registerRecipe(output, requiresHeater, xpChance, isBucketRecipe, ingredients);
     }
 
-    public static void addPotRecipe(ItemStack output, boolean[] conditions, boolean requiresHeater, float xpChance, PotcookingRecipe.IIngredientMatcher... ingredients) {
+    public static void addPotRecipe(ItemStack output, boolean[] conditions, boolean requiresHeater, float xpChance, IIngredientMatcher... ingredients) {
         addPotRecipe(output, conditions, requiresHeater, xpChance, false, ingredients);
     }
 
-    public static void addPotRecipe(ItemStack output, boolean requiresHeater, float xpChance, PotcookingRecipe.IIngredientMatcher... ingredients) {
+    public static void addPotRecipe(ItemStack output, boolean requiresHeater, float xpChance, IIngredientMatcher... ingredients) {
         addPotRecipe(output, new boolean[0], requiresHeater, xpChance, false, ingredients);
     }
 
-    public static void addPotRecipe(ItemStack output, boolean requiresHeater, float xpChance, boolean isBucketRecipe, PotcookingRecipe.IIngredientMatcher... ingredients) {
+    public static void addPotRecipe(ItemStack output, boolean requiresHeater, float xpChance, boolean isBucketRecipe, IIngredientMatcher... ingredients) {
         addPotRecipe(output, new boolean[0], requiresHeater, xpChance, isBucketRecipe, ingredients);
     }
 
@@ -222,14 +222,33 @@ public final class ConditionalRegistrar {
      * @param xpChance the chance to gain experience from the recipe
      * @param ingredients the ingredient matchers for the recipe
      */
-    public static void addOvenRecipe(ItemStack output, boolean[] conditions, boolean requiresHeater, float xpChance, OvenbakingRecipe.IIngredientMatcher... ingredients) {
+    public static void addOvenRecipe(ItemStack output, boolean[] conditions, boolean requiresHeater, float xpChance, IIngredientMatcher... ingredients) {
         if (checkConditions(conditions)) return;
         OvenbakingRecipe.baking().registerRecipe(output, requiresHeater, xpChance, ingredients);
     }
 
     @SuppressWarnings("unused")
-    public static void addOvenRecipe(ItemStack output, boolean requiresHeater, float xpChance, OvenbakingRecipe.IIngredientMatcher... ingredients) {
+    public static void addOvenRecipe(ItemStack output, boolean requiresHeater, float xpChance, IIngredientMatcher... ingredients) {
         addOvenRecipe(output, new boolean[0], requiresHeater, xpChance, ingredients);
+    }
+
+    /**
+     * Adds a kettle recipe to the game if the provided conditions are met.
+     *
+     * @param output the resulting item stack from the clay oven recipe
+     * @param conditions the conditions that must be true for recipe registration
+     * @param requiresHeater whether the recipe requires a heater
+     * @param xpChance the chance to gain experience from the recipe
+     * @param ingredients the ingredient matchers for the recipe
+     */
+    public static void addKettleRecipe(ItemStack output, boolean[] conditions, boolean requiresHeater, float xpChance, IIngredientMatcher... ingredients) {
+        if (checkConditions(conditions)) return;
+        KettlebrewingRecipe.brewing().registerRecipe(output, requiresHeater, xpChance, ingredients);
+    }
+
+    @SuppressWarnings("unused")
+    public static void addKettleRecipe(ItemStack output, boolean requiresHeater, float xpChance, IIngredientMatcher... ingredients) {
+        addKettleRecipe(output, new boolean[0], requiresHeater, xpChance, ingredients);
     }
 
     /**
@@ -243,34 +262,34 @@ public final class ConditionalRegistrar {
      * @param requiresMill whether the recipe requires a mill
      * @param vesselItem the item required for the vessel in the press
      */
-    public static void addPressRecipe(PressingRecipe.IIngredientMatcher input, boolean[] conditions, ItemStack output1, ItemStack output2, boolean requiresHeater, boolean requiresMill, ItemStack vesselItem) {
+    public static void addPressRecipe(IIngredientMatcher input, boolean[] conditions, ItemStack output1, ItemStack output2, boolean requiresHeater, boolean requiresMill, ItemStack vesselItem) {
         if (checkConditions(conditions)) return;
         PressingRecipe.pressing().registerRecipe(input, output1, output2, requiresHeater, requiresMill, vesselItem, false);
     }
 
     @SuppressWarnings("unused")
-    public static void addPressRecipe(PressingRecipe.IIngredientMatcher input, ItemStack output1, ItemStack output2, boolean requiresHeater, boolean requiresMill, ItemStack vesselItem) {
+    public static void addPressRecipe(IIngredientMatcher input, ItemStack output1, ItemStack output2, boolean requiresHeater, boolean requiresMill, ItemStack vesselItem) {
         addPressRecipe(input, new boolean[0], output1, output2, requiresHeater, requiresMill, vesselItem);
     }
 
-    public static void addPressRecipe(PressingRecipe.IIngredientMatcher input, boolean[] conditions, ItemStack output1, ItemStack output2, boolean requiresHeater, boolean requiresMill) {
+    public static void addPressRecipe(IIngredientMatcher input, boolean[] conditions, ItemStack output1, ItemStack output2, boolean requiresHeater, boolean requiresMill) {
         if (checkConditions(conditions)) return;
         PressingRecipe.pressing().registerRecipe(input, output1, output2, requiresHeater, requiresMill);
     }
 
     @SuppressWarnings("unused")
-    public static void addPressRecipe(PressingRecipe.IIngredientMatcher input, ItemStack output1, ItemStack output2, boolean requiresHeater, boolean requiresMill) {
+    public static void addPressRecipe(IIngredientMatcher input, ItemStack output1, ItemStack output2, boolean requiresHeater, boolean requiresMill) {
         addPressRecipe(input, new boolean[0], output1, output2, requiresHeater, requiresMill);
     }
 
     @SuppressWarnings("unused")
-    public static void addPressRecipe(PressingRecipe.IIngredientMatcher input, boolean[] conditions, ItemStack output1, ItemStack output2, boolean requiresHeater, boolean requiresMill, ItemStack vesselItem, boolean copyInputMeta) {
+    public static void addPressRecipe(IIngredientMatcher input, boolean[] conditions, ItemStack output1, ItemStack output2, boolean requiresHeater, boolean requiresMill, ItemStack vesselItem, boolean copyInputMeta) {
         if (checkConditions(conditions)) return;
         PressingRecipe.pressing().registerRecipe(input, output1, output2, requiresHeater, requiresMill, vesselItem, copyInputMeta);
     }
 
     @SuppressWarnings("unused")
-    public static void addPressRecipe(PressingRecipe.IIngredientMatcher input, ItemStack output1, ItemStack output2, boolean requiresHeater, boolean requiresMill, ItemStack vesselItem, boolean copyInputMeta) {
+    public static void addPressRecipe(IIngredientMatcher input, ItemStack output1, ItemStack output2, boolean requiresHeater, boolean requiresMill, ItemStack vesselItem, boolean copyInputMeta) {
         PressingRecipe.pressing().registerRecipe(input, output1, output2, requiresHeater, requiresMill, vesselItem, copyInputMeta);
     }
 

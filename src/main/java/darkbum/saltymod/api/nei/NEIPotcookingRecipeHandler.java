@@ -6,6 +6,8 @@ import codechicken.nei.recipe.TemplateRecipeHandler;
 import darkbum.saltymod.SaltyMod;
 import darkbum.saltymod.init.ModItems;
 import darkbum.saltymod.inventory.gui.GuiCookingPot;
+import darkbum.saltymod.util.IIngredientMatcher;
+import darkbum.saltymod.util.IngredientMatchers;
 import darkbum.saltymod.util.PotcookingRecipe;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.init.Items;
@@ -38,10 +40,10 @@ public class NEIPotcookingRecipeHandler extends TemplateRecipeHandler {
 
             for (int i = 0; i < recipe.ingreds().size(); i++) {
                 int i2 = i;
-                PotcookingRecipe.IIngredientMatcher ingred = recipe.ingreds().get(i);
-                PotcookingRecipe.IIngredientMatcher firstIngred = recipe.ingreds().get(0);
+                IIngredientMatcher ingred = recipe.ingreds().get(i);
+                IIngredientMatcher firstIngred = recipe.ingreds().get(0);
 
-                if (firstIngred instanceof PotcookingRecipe.StackIngredient stackIngredient) {
+                if (firstIngred instanceof IngredientMatchers.StackIngredient stackIngredient) {
                     if (stackIngredient.stack().getItem() == ModItems.salt_pinch
                         || stackIngredient.stack().getItem() == ModItems.sugar_pinch) {
                         i2 = i - 1;
@@ -53,13 +55,13 @@ public class NEIPotcookingRecipeHandler extends TemplateRecipeHandler {
                 int rY = Math.floorDiv(rX, 54) + 1;
                 int posY = (rY * 18) - 12;
 
-                if (ingred instanceof PotcookingRecipe.MultiStackIngredient multiStackIngredient) {
+                if (ingred instanceof IngredientMatchers.MultiStackIngredient multiStackIngredient) {
                     ingreds.add(new PositionedStack(multiStackIngredient.stacks(), posX, posY));
 
-                } else if (ingred instanceof PotcookingRecipe.OreIngredient oreIngredient) {
+                } else if (ingred instanceof IngredientMatchers.OreIngredient oreIngredient) {
                     ingreds.add(new PositionedStack(oreIngredient.getOres(), posX, posY));
 
-                } else if (ingred instanceof PotcookingRecipe.StackIngredient stackIngredient) {
+                } else if (ingred instanceof IngredientMatchers.StackIngredient stackIngredient) {
                     if (stackIngredient.stack().getItem() == ModItems.salt_pinch
                         || stackIngredient.stack().getItem() == ModItems.sugar_pinch) {
                         ingreds.add(new PositionedStack(stackIngredient.stack(), 3, 6));
@@ -113,7 +115,7 @@ public class NEIPotcookingRecipeHandler extends TemplateRecipeHandler {
         if (ingredient == null || ingredient.getItem() == null) return;
 
         for (PotcookingRecipe.PotRecipe recipe : PotcookingRecipe.cooking().getRecipes()) {
-            for (PotcookingRecipe.IIngredientMatcher matcher : recipe.ingreds()) {
+            for (IIngredientMatcher matcher : recipe.ingreds()) {
                 if (matcher.matches(ingredient)) {
                     arecipes.add(new CookingPotPair(recipe));
                     break;

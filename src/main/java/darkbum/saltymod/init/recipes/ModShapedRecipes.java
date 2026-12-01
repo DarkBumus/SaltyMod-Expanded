@@ -204,6 +204,22 @@ public class ModShapedRecipes {
                 'y', new ItemStack(stone_slab, 1, 0)},
             enableMachines);
 
+        addShapedOreRecipe(new ItemStack(kettle),
+            new Object[]{"xyx", "zaz", "zzz",
+                'x', new ItemStack(stick),
+                'y', new ItemStack(leather),
+                'z', "ingotCopper",
+                'a', new ItemStack(bucket)},
+            enableMachines, efr);
+
+        addShapedRecipe(new ItemStack(kettle),
+            new Object[]{"xyx", "zaz", "zzz",
+                'x', new ItemStack(stick),
+                'y', new ItemStack(leather),
+                'z', new ItemStack(iron_ingot),
+                'a', new ItemStack(bucket)},
+                enableMachines, !efr);
+
         addShapedRecipe(new ItemStack(storage_crate),
             new Object[]{"xxx", "xxx", "xxx",
                 'x', new ItemStack(carrot)},

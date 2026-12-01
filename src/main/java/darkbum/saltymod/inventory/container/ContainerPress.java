@@ -1,7 +1,5 @@
 package darkbum.saltymod.inventory.container;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
 import darkbum.saltymod.inventory.slot.SlotMachineOutput;
 import darkbum.saltymod.inventory.slot.SlotPressInput;
 import darkbum.saltymod.inventory.slot.SlotPressVessel;
@@ -9,16 +7,10 @@ import darkbum.saltymod.util.MachineUtilRegistry;
 import darkbum.saltymod.tileentity.TileEntityPress;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
-import net.minecraft.inventory.Container;
-import net.minecraft.inventory.ICrafting;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 
-public class ContainerPress extends Container {
-
-    private final TileEntityPress tileEntityPress;
-
-    private int lastPressingTime = 0;
+public class ContainerPress extends ContainerProcessingMachine<TileEntityPress> {
 
     private static final int SLOT_INPUT = 0;
     private static final int SLOT_OUTPUT_1 = 1;
@@ -26,114 +18,45 @@ public class ContainerPress extends Container {
     private static final int SLOT_VESSEL = 3;
     private static final int SLOT_COUNT_MACHINE = 4;
 
-    private static final int SLOT_PLAYER_INV_START = SLOT_COUNT_MACHINE;
-    private static final int SLOT_HOTBAR_START = SLOT_PLAYER_INV_START + 27;
-    private static final int SLOT_TOTAL = SLOT_HOTBAR_START + 9;
+    public ContainerPress(InventoryPlayer playerInventory, TileEntityPress tile) {
+        super(tile, SLOT_COUNT_MACHINE);
 
-    public ContainerPress(InventoryPlayer playerInventory, TileEntityPress tileEntityPress) {
-        this.tileEntityPress = tileEntityPress;
-
-        addSlotToContainer(new SlotPressInput(playerInventory.player, tileEntityPress, SLOT_INPUT, 80, 17));
-        addSlotToContainer(new SlotMachineOutput(tileEntityPress, SLOT_OUTPUT_1, 62, 55));
-        addSlotToContainer(new SlotMachineOutput(tileEntityPress, SLOT_OUTPUT_2, 98, 55));
-        addSlotToContainer(new SlotPressVessel(tileEntityPress, SLOT_VESSEL, 26, 55));
-
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 9; col++) {
-                int index = col + row * 9 + 9;
-                int x = 8 + col * 18;
-                int y = 84 + row * 18;
-                addSlotToContainer(new Slot(playerInventory, index, x, y));
-            }
-        }
-
-        for (int col = 0; col < 9; col++) {
-            int x = 8 + col * 18;
-            addSlotToContainer(new Slot(playerInventory, col, x, 142));
-        }
-    }
-
-    @Override
-    public void detectAndSendChanges() {
-        super.detectAndSendChanges();
-
-        if (this.lastPressingTime != this.tileEntityPress.pressingTime) {
-            for (ICrafting crafter : this.crafters) {
-                crafter.sendProgressBarUpdate(this, 0, this.tileEntityPress.pressingTime);
-            }
-            this.lastPressingTime = this.tileEntityPress.pressingTime;
-        }
-    }
-
-    @SideOnly(Side.CLIENT)
-    @Override
-    public void updateProgressBar(int id, int value) {
-        if (id == 0) {
-            this.tileEntityPress.pressingTime = value;
-        }
-    }
-
-    @Override
-    public boolean canInteractWith(EntityPlayer player) {
-        return this.tileEntityPress.isUseableByPlayer(player);
+        addSlotToContainer(new SlotPressInput(playerInventory.player, tile, SLOT_INPUT, 80, 17));
+        addSlotToContainer(new SlotMachineOutput(tile, SLOT_OUTPUT_1, 62, 55));
+        addSlotToContainer(new SlotMachineOutput(tile, SLOT_OUTPUT_2, 98, 55));
+        addSlotToContainer(new SlotPressVessel(tile, SLOT_VESSEL, 26, 55));
+        addPlayerSlots(playerInventory);
     }
 
     @Override
     public ItemStack transferStackInSlot(EntityPlayer player, int slotIndex) {
-        ItemStack itemStack = null;
-        Slot slot = this.inventorySlots.get(slotIndex);
+        Slot slot = inventorySlots.get(slotIndex);
+        if (slot == null || !slot.getHasStack()) return null;
 
-        if (slot != null && slot.getHasStack()) {
-            ItemStack stackInSlot = slot.getStack();
-            itemStack = stackInSlot.copy();
+        ItemStack stackInSlot = slot.getStack();
+        ItemStack original = stackInSlot.copy();
 
-            if (slotIndex == SLOT_OUTPUT_1 || slotIndex == SLOT_OUTPUT_2) {
-                if (!mergeItemStack(stackInSlot, SLOT_PLAYER_INV_START, SLOT_TOTAL, false)) {
-                    return null;
-                }
-                slot.onSlotChange(stackInSlot, itemStack);
-            }
-            else if (slotIndex == SLOT_INPUT) {
-                if (!mergeItemStack(stackInSlot, SLOT_PLAYER_INV_START, SLOT_TOTAL, false)) {
-                    return null;
-                }
-                slot.onSlotChange(stackInSlot, itemStack);
-            }
-            else if (slotIndex == SLOT_VESSEL) {
-                if (!MachineUtilRegistry.isValidVessel(stackInSlot) || !mergeItemStack(stackInSlot, SLOT_PLAYER_INV_START, SLOT_TOTAL, false)) {
-                    return null;
-                }
-                slot.onSlotChange(stackInSlot, itemStack);
-            }
-            else {
-                if (MachineUtilRegistry.isValidVessel(stackInSlot)) {
-                    if (!mergeItemStack(stackInSlot, SLOT_VESSEL, SLOT_VESSEL + 1, false)) {
-                        if (!mergeItemStack(stackInSlot, SLOT_INPUT, SLOT_INPUT + 1, false)) {
-                            return null;
-                        }
-                    }
-                } else {
-                    if (!mergeItemStack(stackInSlot, SLOT_INPUT, SLOT_INPUT + 1, false)) {
-                        if (!mergeItemStack(stackInSlot, SLOT_PLAYER_INV_START, SLOT_HOTBAR_START, false)) {
-                            return null;
-                        }
-                    }
-                }
-            }
+        if (slotIndex == SLOT_INPUT || slotIndex == SLOT_OUTPUT_1 || slotIndex == SLOT_OUTPUT_2) {
+            if (!mergeItemStack(stackInSlot, playerInvStart, totalSlots, false)) return null;
+            slot.onSlotChange(stackInSlot, original);
 
-            if (stackInSlot.stackSize == 0) {
-                slot.putStack(null);
-            } else {
-                slot.onSlotChanged();
-            }
+        } else if (slotIndex == SLOT_VESSEL) {
+            if (!MachineUtilRegistry.isValidVessel(stackInSlot)
+                || !mergeItemStack(stackInSlot, playerInvStart, totalSlots, false)) return null;
+            slot.onSlotChange(stackInSlot, original);
 
-            if (stackInSlot.stackSize == itemStack.stackSize) {
-                return null;
-            }
+        } else if (MachineUtilRegistry.isValidVessel(stackInSlot)) {
+            if (!mergeItemStack(stackInSlot, SLOT_VESSEL, SLOT_VESSEL + 1, false)
+                && !mergeItemStack(stackInSlot, SLOT_INPUT, SLOT_INPUT + 1, false)) return null;
 
-            slot.onPickupFromSlot(player, stackInSlot);
+        } else if (!mergeItemStack(stackInSlot, SLOT_INPUT, SLOT_INPUT + 1, false)
+            && !mergeItemStack(stackInSlot, playerInvStart, hotbarStart, false)) {
+            return null;
         }
 
-        return itemStack;
+        if (!commitTransfer(slot, stackInSlot, original)) return null;
+
+        slot.onPickupFromSlot(player, stackInSlot);
+        return original;
     }
 }

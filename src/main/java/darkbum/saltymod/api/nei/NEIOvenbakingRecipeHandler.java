@@ -5,6 +5,8 @@ import codechicken.nei.PositionedStack;
 import codechicken.nei.recipe.TemplateRecipeHandler;
 import darkbum.saltymod.SaltyMod;
 import darkbum.saltymod.inventory.gui.GuiClayOven;
+import darkbum.saltymod.util.IIngredientMatcher;
+import darkbum.saltymod.util.IngredientMatchers;
 import darkbum.saltymod.util.OvenbakingRecipe;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.init.Items;
@@ -36,20 +38,20 @@ public class NEIOvenbakingRecipeHandler extends TemplateRecipeHandler {
             this.woodenShovel = new PositionedStack(new ItemStack(Items.wooden_shovel), 111, 44);
 
             for (int i = 0; i < recipe.ingreds().size(); i++) {
-                OvenbakingRecipe.IIngredientMatcher ingred = recipe.ingreds().get(i);
+                IIngredientMatcher ingred = recipe.ingreds().get(i);
 
                 int rX = 18 * i;
                 int posX = ((rX % 36) + 30) + 5;
                 int rY = Math.floorDiv(rX, 36) + 1;
                 int posY = (rY * 18) - 12;
 
-                if (ingred instanceof OvenbakingRecipe.MultiStackIngredient multiStackIngredient) {
+                if (ingred instanceof IngredientMatchers.MultiStackIngredient multiStackIngredient) {
                     ingreds.add(new PositionedStack(multiStackIngredient.stacks(), posX, posY));
 
-                } else if (ingred instanceof OvenbakingRecipe.OreIngredient oreIngredient) {
+                } else if (ingred instanceof IngredientMatchers.OreIngredient oreIngredient) {
                     ingreds.add(new PositionedStack(oreIngredient.getOres(), posX, posY));
 
-                } else if (ingred instanceof OvenbakingRecipe.StackIngredient stackIngredient) {
+                } else if (ingred instanceof IngredientMatchers.StackIngredient stackIngredient) {
                     ingreds.add(new PositionedStack(stackIngredient.stack(), posX, posY));
                 }
             }
@@ -98,7 +100,7 @@ public class NEIOvenbakingRecipeHandler extends TemplateRecipeHandler {
         if (ingredient == null || ingredient.getItem() == null) return;
 
         for (OvenbakingRecipe.OvenRecipe recipe : OvenbakingRecipe.baking().getRecipes()) {
-            for (OvenbakingRecipe.IIngredientMatcher matcher : recipe.ingreds()) {
+            for (IIngredientMatcher matcher : recipe.ingreds()) {
                 if (matcher.matches(ingredient)) {
                     arecipes.add(new OvenPair(recipe));
                     break;
